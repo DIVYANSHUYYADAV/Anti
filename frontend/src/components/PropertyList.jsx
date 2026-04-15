@@ -16,7 +16,8 @@ function PropertyList({ filters }) {
         if (filters.listing_type) queryParams.append('listing_type', filters.listing_type)
         if (filters.property_type) queryParams.append('property_type', filters.property_type)
 
-        const url = `http://127.0.0.1:8000/properties?${queryParams.toString()}`
+        const apiBase = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
+        const url = `${apiBase}/properties?${queryParams.toString()}`
         const response = await fetch(url)
         
         if (!response.ok) {

@@ -6,8 +6,10 @@ from fastapi.middleware.cors import CORSMiddleware
 import models
 import schemas
 from database import engine, get_db
+from seed_data import seed_db
 
 models.Base.metadata.create_all(bind=engine)
+seed_db()  # Auto-seed on startup if DB is empty
 
 app = FastAPI(title="MagicBricks API")
 
